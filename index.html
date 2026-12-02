@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajana Mukesh Kumar | Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080b14;
+    color: white;
+    line-height: 1.6;
+}
+
+:root {
+    --primary: #7c5cff;
+    --secondary: #20d6c7;
+    --text: #aab2c8;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* NAVBAR */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,11,20,0.95);
+    border-bottom: 1px solid #ffffff15;
+}
+
+nav {
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--secondary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: var(--secondary);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+}
+
+/* HERO */
+.hero {
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero h4 {
+    color: var(--secondary);
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #20d6c7, #a58cff);
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--text);
+    margin-bottom: 25px;
+    font-size: 17px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 23px;
+    background: linear-gradient(90deg, #7c5cff, #5c9dff);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-right: 10px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+.profile-card {
+    padding: 25px;
+    border: 1px solid #ffffff20;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #7c5cff30, #20d6c718);
+}
+
+.avatar {
+    height: 320px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #24204a, #123b42);
+    font-size: 80px;
+    font-weight: bold;
+}
+
+.profile-card h2 {
+    margin-top: 20px;
+}
+
+.profile-card p {
+    color: var(--text);
+}
+
+/* COMMON SECTIONS */
+section {
+    padding: 80px 0;
+}
+
+.section-title {
+    margin-bottom: 35px;
+}
+
+.section-title small {
+    color: var(--secondary);
+    letter-spacing: 3px;
+}
+
+.section-title h2 {
+    font-size: 38px;
+    margin-top: 8px;
+}
+
+.section-title p {
+    color: var(--text);
+}
+
+.glass {
+    background: #ffffff09;
+    border: 1px solid #ffffff18;
+    border-radius: 20px;
+    padding: 28px;
+}
+
+/* ABOUT */
+.about-box {
+    color: var(--text);
+    line-height: 1.9;
+}
+
+/* SKILLS */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    padding: 25px;
+    background: #ffffff09;
+    border: 1px solid #ffffff18;
+    border-radius: 18px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--secondary);
+}
+
+.card h3 {
+    margin: 10px 0;
+}
+
+.card p {
+    color: var(--text);
+}
+
+.icon {
+    font-size: 35px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.tag {
+    background: #7c5cff30;
+    color: #dcd6ff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* PROJECTS */
+.project-card {
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-link {
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+/* CONTACT */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.contact-line {
+    margin: 18px 0;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.contact-line strong {
+    display: block;
+    color: white;
+}
+
+.contact-line a {
+    color: var(--secondary);
+    text-decoration: none;
+}
+
+.note {
+    color: #ffcf75;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #ffffff15;
+    color: var(--text);
+}
+
+/* RESPONSIVE */
+@media(max-width: 800px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 60px 0;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .menu-toggle {
+        display: block;
+        cursor: pointer;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #0c1020;
+        flex-direction: column;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+}
+
+@media(max-width: 550px) {
+    .grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+<nav class="container">
+
+    <a href="#home" class="logo">
+        RAJANA <span>MK.</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+</nav>
+</header>
+
+<!-- HERO -->
+<div class="container hero" id="home">
+
+    <div>
+        <h4>WELCOME TO MY PORTFOLIO</h4>
+
+        <h1>
+            Hi, I'm<br>
+            <span>Rajana Mukesh Kumar</span>
+        </h1>
+
+        <p>
+            I'm an enthusiastic learner interested in technology,
+            programming and building useful digital experiences.
+            I enjoy learning new technologies and developing projects.
+        </p>
+
+        <a href="#projects" class="btn">Explore My Work ↗</a>
+        <a href="#contact" class="btn">Contact Me</a>
+    </div>
+
+    <div class="profile-card">
+        <div class="avatar">RMK</div>
+        <h2>Rajana Mukesh Kumar</h2>
+        <p>Student | Technology Enthusiast | Aspiring Developer</p>
+    </div>
+
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+
+    <div class="section-title">
+        <small>GET TO KNOW ME</small>
+        <h2>About Me</h2>
+    </div>
+
+    <div class="glass about-box">
+        Hello! I'm <strong>Rajana Mukesh Kumar</strong>.
+        I'm passionate about learning, technology and solving problems.
+
+        I enjoy improving my technical knowledge, experimenting
+        with development tools and turning ideas into practical projects.
+
+        I believe in continuous learning and gaining experience
+        through hands-on projects.
+    </div>
+
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<div class="container">
+
+    <div class="section-title">
+        <small>WHAT I WORK WITH</small>
+        <h2>My Skills</h2>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Programming</h3>
+            <p>Programming fundamentals and problem solving.</p>
+            <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">C</span>
+                <span class="tag">Java</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌐</div>
+            <h3>Web Development</h3>
+            <p>Creating responsive and user-friendly websites.</p>
+            <div class="tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧠</div>
+            <h3>Core Interests</h3>
+            <p>Exploring technology and improving technical knowledge.</p>
+            <div class="tags">
+                <span class="tag">Problem Solving</span>
+                <span class="tag">Technology</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="container">
+
+    <div class="section-title">
+        <small>MY WORK</small>
+        <h2>My Projects</h2>
+    </div>
+
+    <div class="grid">
+
+        <div class="card project-card">
+            <div class="icon">🖥️</div>
+            <h3>Personal Portfolio</h3>
+            <p>
+                A responsive personal website to showcase
+                my profile, skills and contact details.
+            </p>
+            <div class="tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+            </div>
+            <a href="#contact" class="project-link">Know More ↗</a>
+        </div>
+
+        <div class="card project-card">
+            <div class="icon">📌</div>
+            <h3>Project 02</h3>
+            <p>
+                Add your project description, technologies
+                and the problem your project solves here.
+            </p>
+            <div class="tags">
+                <span class="tag">Development</span>
+                <span class="tag">Programming</span>
+            </div>
+            <a href="https://github.com/" target="_blank"
+               class="project-link">GitHub ↗</a>
+        </div>
+
+        <div class="card project-card">
+            <div class="icon">🚀</div>
+            <h3>Project 03</h3>
+            <p>
+                Showcase another practical project,
+                assignment or technical experiment.
+            </p>
+            <div class="tags">
+                <span class="tag">Technology</span>
+                <span class="tag">Learning</span>
+            </div>
+            <a href="#contact" class="project-link">Know More ↗</a>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+
+    <div class="section-title">
+        <small>LET'S CONNECT</small>
+        <h2>Contact Me</h2>
+        <p>Feel free to contact me for opportunities and collaborations.</p>
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="glass">
+            <h3>Contact Details</h3>
+
+            <div class="contact-line">
+                <strong>Email</strong>
+                <a href="mailto:rajanamukesh2@gmail.com">
+                    rajanamukesh2@gmail.com
+                </a>
+            </div>
+
+            <div class="contact-line">
+                <strong>Phone</strong>
+                <a href="tel:837459680">837459680</a>
+            </div>
+
+            <div class="contact-line">
+                <strong>LinkedIn</strong>
+                <a href="https://www.linkedin.com/in/rajanamukeshkumar/"
+                   target="_blank">
+                    Visit LinkedIn ↗
+                </a>
+            </div>
+
+            <div class="contact-line">
+                <strong>GitHub</strong>
+                <a href="https://github.com/rajanamukeshkumar"
+                   target="_blank">
+                    Visit GitHub ↗
+                </a>
+            </div>
+
+            <p class="note">
+                LinkedIn and GitHub links are suggested profile URLs.
+                Replace them with your actual profile links if different.
+            </p>
+        </div>
+
+        <div class="glass">
+            <h3>Let's Work Together</h3>
+            <p style="color:var(--text);margin:15px 0 25px">
+                Have an opportunity or project idea?
+                Send me an email.
+            </p>
+
+            <a class="btn"
+               href="mailto:rajanamukesh2@gmail.com?subject=Portfolio%20Contact">
+                Send Email ↗
+            </a>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © <span id="year"></span> Rajana Mukesh Kumar.
+    All Rights Reserved.
+</footer>
+
+<script>
+
+// MOBILE MENU
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+
+    const isOpen = navLinks.classList.toggle("show");
+
+    menuToggle.textContent = isOpen ? "×" : "☰";
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuToggle.textContent = "☰";
+    });
+
+});
+
+// CURRENT YEAR
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
